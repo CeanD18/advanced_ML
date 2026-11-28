@@ -1,0 +1,17 @@
+# Dữ liệu lớn (>100MB, GitHub chặn push)
+data/
+archive/
+archive.zip
+
+# Python cache & môi trường ảo
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# File tạm IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db

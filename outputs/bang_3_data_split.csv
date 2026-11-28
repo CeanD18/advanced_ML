@@ -1,0 +1,5 @@
+﻿Tap_du_lieu,Tong_so_mau,Lop_0_Binh_thuong,Lop_1_Trom_dien,Ty_le_lop_1_pct
+Train (70%),29660,27130,2530,8.53
+Validation (15%),6356,5813,543,8.5431
+Test (15%),6356,5814,542,8.5274
+Tổng cộng (100%),42372,38757,3615,8.5316

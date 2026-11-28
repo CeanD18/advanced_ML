@@ -1,0 +1,13 @@
+﻿Chi_tieu,Truoc_xu_ly,Sau_xu_ly
+Số dòng (khách hàng),42372.0,42372.0
+Số cột ngày,1034.0,1034.0
+Số dòng trùng lặp (theo ID),0.0,0.0
+Số dòng bị loại do trùng,0.0,0.0
+Tổng số ô dữ liệu tiêu thụ,43812648.0,43812648.0
+Tổng số ô NaN,11233528.0,0.0
+Tỷ lệ ô NaN (%),25.6399,0.0
+Số giá trị âm đưa về 0,0.0,0.0
+Số giá trị ngoại lai bị cắt (> mean + 3*std),556573.0,0.0
+Giá trị nhỏ nhất (kWh),0.0,0.0
+Giá trị lớn nhất (kWh),800003.32,205391.5072
+Giá trị trung bình (kWh),9.2589,7.5353
