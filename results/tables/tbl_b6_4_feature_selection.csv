@@ -1,4 +1,4 @@
 ﻿Ho_chon_dac_trung,So_dac_trung,Val_ROC_AUC,Val_MAP@100,Val_MAP@200,Tham_so,Danh_sach_dac_trung
-Filter (Fisher + |r|<=0.90),17,0.7139,0.6764,0.5807,top_k=17,"acf_lag7, trend_slope, n_sudden_drops, fft_weekly_energy, half_ratio, missing_ratio, q75, mean, kurtosis, median, load_factor, q25, max_val, weekend_weekday_ratio, cv, week_to_week_corr, max_zero_run"
-Wrapper (SFS),8,0.7156,0.6799,0.5972,max_steps=12,"std, q25, max_val, zero_ratio, q75, mean, weekend_weekday_ratio, min_val"
-Embedded (L1 Logistic),21,0.7243,0.6754,0.5846,C=0.5,"mean, std, max_val, median, q25, q75, cv, zero_ratio, max_zero_run, missing_ratio, max_missing_run, trend_slope, half_ratio, n_sudden_drops, acf_lag7, fft_weekly_energy, weekend_weekday_ratio, load_factor, skewness, kurtosis, week_to_week_corr"
+Filter (Fisher + |r|<=0.90),16,0.7133,0.636,0.5824,top_k=16,"acf_lag7, trend_slope, fft_weekly_energy, n_sudden_drops, mean, half_ratio, max_missing_run, std, median, kurtosis, load_factor, q25, max_val, cv, weekend_weekday_ratio, max_zero_run"
+Wrapper (SFS),8,0.7136,0.622,0.5468,max_steps=12,"std, q25, max_val, q75, zero_ratio, min_val, weekend_weekday_ratio, max_zero_run"
+Embedded (L1 Logistic),20,0.7289,0.6206,0.5474,C=0.5,"mean, std, min_val, max_val, q25, q75, cv, zero_ratio, max_zero_run, missing_ratio, max_missing_run, trend_slope, half_ratio, n_sudden_drops, acf_lag7, fft_weekly_energy, weekend_weekday_ratio, load_factor, skewness, kurtosis"
