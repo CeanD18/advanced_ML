@@ -77,14 +77,14 @@ def compute_psi_table(bundle: dict[str, np.ndarray], meta: dict[str, Any], X_inc
             a_pct = np.clip(cnt / max(1, len(X_incoming)), 1e-6, 1.0)
             psi = float(np.sum((a_pct - e_pct) * np.log(a_pct / e_pct)))
         status = "Ổn định (<0.10)" if psi < 0.10 else ("Cảnh báo nhẹ (0.10–0.25)" if psi < 0.25 else "Trôi mạnh (>=0.25)")
-        rows.append({"Dac_trung": col, "PSI": round(psi, 4), "Trang_thai": status})
+        rows.append({"Đặc trưng": col, "PSI": round(psi, 4), "Trạng thái": status})
     return pd.DataFrame(rows).sort_values("PSI", ascending=False).reset_index(drop=True)
 
 
 def main() -> None:
     import streamlit as st
 
-    st.set_page_config(page_title="SGCC Electricity Theft Demo", layout="wide")
+    st.set_page_config(page_title="Demo Phát hiện Trộm cắp Điện SGCC", layout="wide")
     st.title("Phát hiện Khách hàng Trộm cắp Điện (SGCC – Đề 4)")
     st.caption("Demo xếp hạng nghi vấn theo ngân sách kiểm tra & giám sát trôi dữ liệu PSI (Bonus 6.5)")
 
@@ -107,26 +107,26 @@ def main() -> None:
 
     ranking_df = pd.DataFrame(
         {
-            "CONS_NO": ids,
-            "Diem_MLP": np.round(scores["mlp"], 4),
-            "Diem_Logistic": np.round(scores["logistic"], 4),
-            "Diem_chinh": np.round(active_scores, 4),
-            "Nhan_thuc_te": y_true,
+            "Mã khách hàng": ids,
+            "Điểm MLP": np.round(scores["mlp"], 4),
+            "Điểm Logistic": np.round(scores["logistic"], 4),
+            "Điểm chính": np.round(active_scores, 4),
+            "Nhãn thực tế": y_true,
         }
-    ).sort_values("Diem_chinh", ascending=False).reset_index(drop=True)
+    ).sort_values("Điểm chính", ascending=False).reset_index(drop=True)
     ranking_df.index = ranking_df.index + 1
 
     top_df = ranking_df.head(budget_n)
     c1, c2, c3 = st.columns(3)
     c1.metric("Ngân sách kiểm tra N", f"{budget_n} hộ")
-    c2.metric("Phát hiện đúng trong Top-N", f"{int(top_df['Nhan_thuc_te'].sum())} hộ")
-    c3.metric("Precision@N (mẫu demo)", f"{top_df['Nhan_thuc_te'].mean():.2%}")
+    c2.metric("Phát hiện đúng trong Top-N", f"{int(top_df['Nhãn thực tế'].sum())} hộ")
+    c3.metric("Precision@N (mẫu demo)", f"{top_df['Nhãn thực tế'].mean():.2%}")
 
     st.subheader(f"Top-{budget_n} khách hàng nghi vấn cao nhất ({model_choice})")
     st.dataframe(top_df, use_container_width=True)
 
-    st.subheader("Hồ sơ tiêu thụ & Heatmap Tuần × Thứ của khách hàng")
-    sel_id = st.selectbox("Chọn mã khách hàng (CONS_NO)", top_df["CONS_NO"].tolist())
+    st.subheader("Hồ sơ tiêu thụ & Bản đồ nhiệt Tuần × Thứ của khách hàng")
+    sel_id = st.selectbox("Chọn mã khách hàng (CONS_NO)", top_df["Mã khách hàng"].tolist())
     sel_idx = int(np.where(ids == sel_id)[0][0])
     cust_s = series[sel_idx]
 
@@ -145,7 +145,7 @@ def main() -> None:
         mat = cust_s[-n_w * 7 :].reshape(n_w, 7)
         fig2, ax2 = plt.subplots(figsize=(7.2, 3.6))
         sns.heatmap(mat, ax=ax2, cmap="YlOrRd", xticklabels=["T2", "T3", "T4", "T5", "T6", "T7", "CN"], cbar_kws={"label": "kWh"})
-        ax2.set_title(f"Heatmap {n_w} tuần gần nhất")
+        ax2.set_title(f"Bản đồ nhiệt {n_w} tuần gần nhất")
         ax2.set_ylabel("Tuần")
         st.pyplot(fig2)
         plt.close(fig2)

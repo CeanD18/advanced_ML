@@ -10,10 +10,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import shutil
-import subprocess
+import struct
 import urllib.request
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -46,10 +46,6 @@ def _download_file(url: str, dest: Path) -> None:
     tmp.replace(dest)
     size_mb = dest.stat().st_size / (1024 * 1024)
     print(f"    Đã tải xong: {dest.name} ({size_mb:.2f} MB)")
-
-
-import struct
-import zlib
 
 
 def _extract_split_zip(data_dir: Path) -> Path:
