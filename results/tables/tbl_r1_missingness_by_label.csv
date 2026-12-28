@@ -1,0 +1,4 @@
+﻿Nhom,So_khach_hang,Mean_missing_pct,Median_missing_pct,Std_missing_pct,Q25_missing_pct,Q75_missing_pct,Pct_khach_thieu_gt50,Pct_khach_thieu_0,Fisher_score_vs_label,MannWhitney_U,MannWhitney_p_value
+Toàn bộ (ALL),42372,25.6399,10.6383,28.8255,1.2573,62.0164,26.3948,0.0,0.024137,79746265.5,2.693e-43
+Bình thường (FLAG=0),38757,25.0962,9.2843,28.7223,1.2573,57.9304,25.745,0.0,0.024137,79746265.5,2.693e-43
+Trộm điện (FLAG=1),3615,31.4687,21.3733,29.2818,2.2244,70.5996,33.361,0.0,0.024137,79746265.5,2.693e-43

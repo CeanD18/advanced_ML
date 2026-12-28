@@ -1,0 +1,14 @@
+﻿Chi_tieu,Truoc_xu_ly,Sau_Zheng2018,Sau_ZeroFill_R1
+Số khách hàng (dòng),42372.0,42372.0,42372.0
+Số cột ngày,1034.0,1034.0,1034.0
+Số dòng trùng ID,0.0,0.0,0.0
+Tổng số ô tiêu thụ,43812648.0,43812648.0,43812648.0
+Tổng số ô NaN,11233528.0,0.0,0.0
+Tỷ lệ ô NaN (%),25.6399,0.0,0.0
+Ô NaN nội suy TB 2 lân cận (Eq.1),0.0,70997.0,0.0
+Ô NaN điền 0,0.0,11162531.0,11233528.0
+Giá trị âm đưa về 0,0.0,0.0,0.0
+Ngoại lai bị cắt (Eq.2: 2*std / alt: 3*std),0.0,1708200.0,533962.0
+Giá trị nhỏ nhất (kWh),0.0,0.0,0.0
+Giá trị lớn nhất (kWh),800003.3125,56745.8359,75377.0547
+Giá trị trung bình (kWh),9.2589,6.5832,6.7129

@@ -1,0 +1,7 @@
+﻿Kiem_tra,NumPy_value,Reference_value,Chenh_lech,Dat_chuan
+"B3.4a Finite-diff gradient check (float64, 50 mẫu)",rel_err=2.28e-10,Ngưỡng <= 1.00e-06,"w:4.29e-10, b:1.10e-11",PASS
+B3.4b Train Loss (L2) vs sklearn,0.26631521,0.26630617,9.04e-06,PASS
+B3.4b Vector trọng số ||w_np - w_sk||_2,1.467696,1.523508,1.06e-01,PASS
+B3.4b Val ROC-AUC vs sklearn,0.725173,0.725510,0.000337,PASS
+B3.4b Val MAP@100 vs sklearn,0.624595,0.628115,0.003520,PASS
+B3.4b Val MAP@200 vs sklearn,0.561344,0.564801,0.003457,PASS

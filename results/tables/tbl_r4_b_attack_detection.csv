@@ -1,0 +1,5 @@
+﻿Kieu_can_thiep,PCA T² (k=80),PCA SPE (k=50),Pocket (22d),Logistic (22d),MLP Tabular (22d),MLP Weekly Seq,MLP Daily Seq
+Gốc (500 hộ bình thường – FPR kiểm chứng),5.2,4.0,4.4,4.0,2.4,4.8,4.0
+"Kiểu 1: Nhân hằng số α~U(0.1,0.8) từ ngày t0",2.0,1.6,13.6,3.4,1.4,3.0,3.6
+"Kiểu 2: Nhân ngẫu nhiên β_t~U(0.1,0.8) mỗi ngày",0.8,3.4,3.8,3.4,2.4,1.2,5.4
+Kiểu 3: Báo về 0 đoạn liên tiếp (60–180 ngày),5.8,3.0,3.2,3.2,2.8,7.2,6.6

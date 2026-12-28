@@ -1,0 +1,4 @@
+﻿Ten_bien,Y_nghia,Don_vi,Kieu_du_lieu,Thang_do
+CONS_NO,Mã định danh duy nhất của khách hàng (đã ẩn danh),Chuỗi ký tự,string,Định danh (Nominal)
+FLAG,"Nhãn biến mục tiêu: 0 = bình thường, 1 = trộm điện","Nhị phân {0, 1}",int64,Định danh nhị phân
+2014-01-01 .. 2016-10-31 (1034 cột),Sản lượng điện năng tiêu thụ theo ngày của công tơ,kWh,float32,Tỉ lệ (Ratio)

@@ -1,5 +1,7 @@
-# Dữ liệu lớn (>100MB, GitHub chặn push)
-data/
+# Dữ liệu lớn (>100MB, GitHub chặn push) - chỉ theo dõi script tải dữ liệu
+data/*
+!data/download_data.py
+
 archive/
 archive.zip
 
