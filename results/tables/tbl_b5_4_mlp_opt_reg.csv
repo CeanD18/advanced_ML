@@ -1,0 +1,10 @@
+﻿Nhom,Cau_hinh,L2,Dropout,EarlyStop,Best_Epoch,Epochs_Run,Train_Loss,Val_Loss,Val_ROC_AUC,Val_MAP@100,Val_MAP@200
+Optimizer,sgd (lr=0.02),0.001,0.0,False,30,30,0.35253,0.35265,0.7208,0.694,0.5862
+Optimizer,momentum (lr=0.01),0.001,0.0,False,30,30,0.30876,0.312,0.7553,0.7357,0.6549
+Optimizer,adam (lr=0.002),0.001,0.0,False,29,30,0.25629,0.2604,0.7647,0.7475,0.6652
+Regularization,No reg / No ES,0.0,0.0,False,39,45,0.23432,0.25108,0.7675,0.7011,0.6389
+Regularization,L2=1e-4,0.0001,0.0,False,39,45,0.24409,0.25819,0.7668,0.7278,0.652
+Regularization,L2=1e-3,0.001,0.0,False,44,45,0.25581,0.26123,0.7677,0.7407,0.6523
+Regularization,L2=1e-2,0.01,0.0,False,41,45,0.28013,0.28012,0.7198,0.5949,0.5355
+Regularization,L2=1e-3 + EarlyStop,0.001,0.0,True,44,45,0.25581,0.261,0.7678,0.7532,0.6759
+Regularization,L2=1e-3 + Dropout=0.2 + ES,0.001,0.2,True,45,45,0.25746,0.26022,0.7645,0.7214,0.6439

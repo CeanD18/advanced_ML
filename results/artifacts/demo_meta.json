@@ -1,0 +1,35 @@
+{
+  "seed": 2027,
+  "feature_names": [
+    "mean",
+    "std",
+    "min_val",
+    "max_val",
+    "median",
+    "q25",
+    "q75",
+    "cv",
+    "zero_ratio",
+    "max_zero_run",
+    "missing_ratio",
+    "max_missing_run",
+    "trend_slope",
+    "half_ratio",
+    "n_sudden_drops",
+    "acf_lag7",
+    "fft_weekly_energy",
+    "weekend_weekday_ratio",
+    "load_factor",
+    "skewness",
+    "kurtosis",
+    "week_to_week_corr"
+  ],
+  "mlp_n_layers": 3,
+  "mlp_activation": "relu",
+  "mlp_hidden_sizes": [
+    64,
+    32
+  ],
+  "threshold_5pct_val": 0.2517105534109944,
+  "n_sample_customers": 100
+}

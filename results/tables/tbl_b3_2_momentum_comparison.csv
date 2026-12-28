@@ -1,0 +1,5 @@
+﻿Thuat_toan,Eta,Loss_tai_step_300,Chenh_J*_tai_300,So_buoc_dat_J*+1e-2,So_buoc_dat_J*+1e-3,Val_ROC_AUC
+Batch GD (eta=0.1),0.1,0.272393,4.67e-03,190,Chưa đạt,0.7044
+Momentum beta=0.9 (eta=0.1),0.1,0.267966,2.46e-04,16,107,0.7169
+Nesterov NAG beta=0.9 (eta=0.1) [Bonus],0.1,0.267969,2.48e-04,17,109,0.7169
+Adam full-batch (eta=0.1) [Bonus],0.1,0.26772,6.75e-09,26,40,0.7202

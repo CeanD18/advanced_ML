@@ -1,0 +1,4 @@
+﻿Mo_hinh,Kien_truc,Alpha_L2,Epochs,Val_ROC_AUC,Val_MAP@100,Val_MAP@200,Thoi_gian_giay,Ghi_chu
+CustomMLP (NumPy thuần),"(64, 32), ReLU, Adam",0.001,45,0.7677,0.7407,0.6523,3.34,"Khởi tạo He, L2 chuẩn 0.5*λ*||W||²"
+sklearn MLPClassifier,"(64, 32), ReLU, Adam",0.001,45,0.7741,0.776,0.6941,2.87,"Khởi tạo Glorot, điều kiện dừng tol=1e-4"
+Chênh lệch (|NumPy - sklearn|),-,-,-,0.0063,0.0353,0.0418,-,Khác nhỏ do init/rng/tol

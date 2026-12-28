@@ -1,0 +1,15 @@
+{
+  "dataset_name": "SGCC Electricity Theft Dataset",
+  "source_url": "https://github.com/henryRDlab/ElectricityTheftDetection",
+  "download_base_url": "https://raw.githubusercontent.com/henryRDlab/ElectricityTheftDetection/master/",
+  "parts": [
+    "data.z01",
+    "data.z02",
+    "data.zip"
+  ],
+  "download_date_utc": "2026-12-28",
+  "local_path": "data\\data.csv",
+  "size_bytes": 163119034,
+  "size_mb": 155.56,
+  "sha256": "99ba49d416238b400771b97aea71975706ce94989dd5440202402441cbcc4579"
+}

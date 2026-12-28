@@ -1,0 +1,11 @@
+﻿Bo_dac_trung,Mo_hinh,So_chieu,Val_ROC_AUC_mean,Val_ROC_AUC_std,Val_MAP@100_mean,Val_MAP@100_std,Val_MAP@200_mean,Val_MAP@200_std
+(i) Đặc trưng gốc (7d),Logistic (NumPy mini-batch),7,0.6785,0.0151,0.6885,0.0086,0.6044,0.0097
+(i) Đặc trưng gốc (7d),MLP (NumPy 64-32),7,0.7033,0.0011,0.6857,0.0184,0.6046,0.0066
+(ii) Gốc + mới (22d),Logistic (NumPy mini-batch),22,0.7172,0.0053,0.6625,0.0221,0.5795,0.0206
+(ii) Gốc + mới (22d),MLP (NumPy 64-32),22,0.7614,0.0009,0.7009,0.0331,0.6145,0.0202
+(iii-a) PCA đặc trưng (11d),Logistic (NumPy mini-batch),11,0.6966,0.0034,0.615,0.0214,0.544,0.026
+(iii-a) PCA đặc trưng (11d),MLP (NumPy 64-32),11,0.7368,0.0016,0.6853,0.0236,0.6024,0.0182
+(iii-b) PCA chuỗi ngày (20d),Logistic (NumPy mini-batch),20,0.6166,0.0093,0.1798,0.0674,0.1908,0.0527
+(iii-b) PCA chuỗi ngày (20d),MLP (NumPy 64-32),20,0.7265,0.0024,0.4894,0.0509,0.4295,0.0366
+(iv) Sau chọn lọc (21d),Logistic (NumPy mini-batch),21,0.717,0.0054,0.6622,0.0128,0.5794,0.0143
+(iv) Sau chọn lọc (21d),MLP (NumPy 64-32),21,0.7626,0.0008,0.7018,0.0125,0.6198,0.0101

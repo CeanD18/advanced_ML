@@ -1,0 +1,16 @@
+﻿Mo_hinh_A,Mo_hinh_B,Chi_so,Delta_(A-B),CI95,p_value,Y_nghia_95%
+MLP Tabular 22d (NumPy),Logistic All 22d (NumPy),MAP@100,-0.0146,"[-0.1068, 0.0961]",0.8200,Không
+MLP Tabular 22d (NumPy),Logistic All 22d (NumPy),MAP@200,0.0086,"[-0.0670, 0.0883]",0.7600,Không
+MLP Tabular 22d (NumPy),Logistic All 22d (NumPy),ROC_AUC,0.0471,"[0.0351, 0.0578]",0.0000,Có
+MLP Tabular 22d (NumPy),MLP Weekly Seq (NumPy),MAP@100,0.0126,"[-0.1439, 0.1853]",0.8020,Không
+MLP Tabular 22d (NumPy),MLP Weekly Seq (NumPy),MAP@200,-0.0278,"[-0.1568, 0.1255]",0.7360,Không
+MLP Tabular 22d (NumPy),MLP Weekly Seq (NumPy),ROC_AUC,0.0227,"[0.0059, 0.0405]",0.0060,Có
+MLP Tabular 22d (NumPy),MLP Daily Seq 1034d (NumPy),MAP@100,-0.0163,"[-0.1677, 0.1420]",0.8320,Không
+MLP Tabular 22d (NumPy),MLP Daily Seq 1034d (NumPy),MAP@200,-0.0341,"[-0.1497, 0.1053]",0.6120,Không
+MLP Tabular 22d (NumPy),MLP Daily Seq 1034d (NumPy),ROC_AUC,0.013,"[-0.0052, 0.0308]",0.1480,Không
+MLP Daily Seq 1034d (NumPy),Logistic All 22d (NumPy),MAP@100,0.0017,"[-0.1670, 0.1793]",0.9660,Không
+MLP Daily Seq 1034d (NumPy),Logistic All 22d (NumPy),MAP@200,0.0427,"[-0.1080, 0.1890]",0.5580,Không
+MLP Daily Seq 1034d (NumPy),Logistic All 22d (NumPy),ROC_AUC,0.0341,"[0.0162, 0.0515]",0.0000,Có
+MLP Tabular 22d (NumPy),"PCA SPE (k=50, Unsup)",MAP@100,0.3809,"[0.1743, 0.5651]",0.0000,Có
+MLP Tabular 22d (NumPy),"PCA SPE (k=50, Unsup)",MAP@200,0.3304,"[0.1745, 0.4827]",0.0000,Có
+MLP Tabular 22d (NumPy),"PCA SPE (k=50, Unsup)",ROC_AUC,0.3146,"[0.2849, 0.3476]",0.0000,Có

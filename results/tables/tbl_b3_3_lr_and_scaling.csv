@@ -1,0 +1,9 @@
+﻿Chuan_hoa,Kappa_Hessian,Eta,Loss_dau,Loss_cuoi,Nhan_dinh
+Z-score,1.02e+03,0.001,0.693147,0.672377,Hội tụ chậm
+Z-score,1.02e+03,0.01,0.693147,0.533069,Hội tụ chậm
+Z-score,1.02e+03,0.1,0.693147,0.290162,Hội tụ tốt
+Z-score,1.02e+03,1.0,0.693147,0.268635,Hội tụ tốt
+Z-score,1.02e+03,5.0,0.693147,0.277492,Dao động
+Z-score,1.02e+03,25.0,0.693147,1.133006,Phân kỳ / bùng nổ
+Không chuẩn hóa (Raw),8.15e+07,0.01,0.693147,44.898586,Phân kỳ/dao động do κ lớn
+Không chuẩn hóa (Raw),8.15e+07,0.1,0.693147,849.257249,Phân kỳ/dao động do κ lớn

@@ -1,0 +1,8 @@
+﻿Mo_hinh,Val_ROC_AUC,Val_MAP@100,Val_MAP@200
+"Perceptron (PLA, 22d)",0.6272,0.6896,0.6059
+Pocket Algorithm (22d),0.5764,0.4152,0.3348
+"Logistic Regression (22d, B3)",0.7197,0.6676,0.5782
+"CustomMLP Tabular (L2=1e-3 + EarlyStop, B5)",0.7678,0.7532,0.6759
+CustomMLP Selected (21d),0.7646,0.7198,0.6373
+CustomMLP Weekly Seq,0.7477,0.6555,0.6062
+CustomMLP Daily Seq (1034d),0.753,0.5906,0.5552
