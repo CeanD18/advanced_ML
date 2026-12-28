@@ -1,3 +1,3 @@
 ﻿Phuong_phap,So_mau_Train,So_chieu_mo_rong,Trang_thai_nghiem,Kha_tach_tuyen_tinh,Chi_so_dinh_luong,Thoi_gian_giay
-LP khả thi (scipy.optimize.linprog highs),25423,23,status=2 (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)),Không,LP infeasible,0.175
-"Chạy thử PLA (100 epoch, w̃⁽⁰⁾=0)",25423,23,Không hội tụ sau 100 epoch,Không,"min=2172, max=10013, cuối=3227 lỗi",3.381
+LP khả thi (scipy.optimize.linprog highs),25423,23,status=2 (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)),Không,LP infeasible,0.176
+"Chạy thử PLA (100 epoch, w̃⁽⁰⁾=0)",25423,23,Không hội tụ sau 100 epoch,Không,"min=2202, max=8021, cuối=3897 lỗi",4.632

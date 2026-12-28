@@ -1,5 +1,5 @@
 ﻿Mo_hinh,Test_MAP@100,Test_MAP@200,Test_ROC_AUC,Test_P@100
-"PCA Hotelling T² (k=80, không giám sát)",0.1692,0.1852,0.5583,0.2
-"PCA SPE/Q (k=50, không giám sát)",0.3222,0.2811,0.4728,0.23
-Logistic Regression 22d (có giám sát),0.6123,0.5436,0.7196,0.48
-CustomMLP Tabular 22d (có giám sát),0.7299,0.6814,0.7698,0.65
+"PCA Hotelling T² (k=20, không giám sát)",0.0757,0.0839,0.534,0.08
+"PCA SPE/Q (k=50, không giám sát)",0.3473,0.2943,0.4592,0.23
+Logistic Regression 22d (có giám sát),0.7428,0.616,0.7268,0.47
+CustomMLP Tabular 22d (có giám sát),0.7282,0.6247,0.7738,0.56

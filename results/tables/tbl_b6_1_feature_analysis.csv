@@ -1,23 +1,23 @@
 ﻿rank_all,feature,group,scale,formula,meaning,fisher_score,mu0,mu1,var0,var1,max_corr_feature,max_corr_value,rank_base_only
-1,acf_lag7,new,Khoảng,"corr(x_t, x_{t-7})",Hệ số tự tương quan trễ 7 ngày (đặc trưng chu kỳ tuần),0.095815,0.612544,0.722309,0.077343,0.048404,trend_slope,0.4688,-1
-2,trend_slope,new,Khoảng,"OLS_slope(x_norm, t in [0,1])",Xu hướng tăng/giảm tiêu thụ dài hạn theo thời gian,0.055627,0.2364,0.367031,0.157347,0.149424,half_ratio,0.7215,-1
-3,fft_weekly_energy,new,Tỉ lệ,E(f≈1/7)/E_total (rFFT),Tỷ trọng năng lượng phổ tại tần số chu kỳ tuần,0.034521,0.02323,0.01712,0.00065,0.000432,acf_lag7,-0.432,-1
-4,n_sudden_drops,new,Tỉ lệ,"mean(x_t < 0.3*MA7_{t-1}, MA7>1)",Tần suất ngày sụt giảm đột ngột so với 7 ngày trước,0.034259,0.020889,0.031099,0.000825,0.002218,max_zero_run,-0.3426,-1
-5,mean,base,Tỉ lệ,mean(x),Mức tiêu thụ điện trung bình ngày (kWh),0.020328,5.510999,16.725399,150.453942,6036.371209,q75,0.9371,1
-6,half_ratio,new,Tỉ lệ,mean(x_half2)/(mean(x_half1)+eps),Tỷ số tiêu thụ nửa sau / nửa đầu (phát hiện sụt giảm kéo dài),0.019418,3.37527,4.142716,14.958159,15.372426,max_missing_run,0.7715,-1
-7,max_missing_run,new,Tỉ lệ,max_run(isNaN(x_raw)),Chuỗi ngày thiếu dữ liệu liên tiếp dài nhất,0.019076,237.872366,295.780083,87138.920237,88646.698986,missing_ratio,0.9887,-1
-8,missing_ratio,new,Tỉ lệ,mean(isNaN(x_raw)),Tỷ lệ ngày thiếu dữ liệu trước khi nội suy,0.018934,0.249701,0.305834,0.082397,0.084021,max_missing_run,0.9887,-1
-9,std,base,Tỉ lệ,std(x),Độ biến động sản lượng ngày (kWh),0.016754,4.377195,16.650056,549.783672,8440.649775,q75,0.7595,2
-10,q75,base,Tỉ lệ,Q75(x),Phân vị 75% sản lượng ngày (kWh),0.014311,7.812867,26.338109,320.784534,23658.93976,mean,0.9371,3
-11,median,base,Tỉ lệ,median(x),"Trung vị sản lượng ngày (kWh), bền với ngoại lai",0.013739,4.362827,10.896443,127.821292,2979.23121,mean,0.8215,4
-12,kurtosis,new,Tỉ lệ,"kurtosis(x, fisher=False)",Độ nhọn phân bố (phát hiện các đỉnh đột biến),0.012559,19.469807,7.728977,9738.273351,1237.531402,skewness,0.905,-1
-13,load_factor,new,Tỉ lệ,mean(x)/(max(x)+eps),Hệ số phụ tải (mức độ dàn đều tiêu thụ),0.009159,0.306103,0.284496,0.033114,0.017858,zero_ratio,-0.8618,-1
-14,q25,base,Tỉ lệ,Q25(x),Phân vị 25% sản lượng ngày (kWh),0.006757,2.692013,4.666338,69.422056,507.494726,median,0.7828,5
-15,max_val,base,Tỉ lệ,max(x),Sản lượng ngày cao nhất sau cắt ngoại lai (kWh),0.003333,23.250174,58.137613,277090.492978,88101.80247,std,0.7042,6
-16,skewness,new,Khoảng,skew(x),Độ lệch phân bố tiêu thụ (phát hiện đuôi dài bất thường),0.003266,1.548324,1.3056,14.265923,3.7734,kurtosis,0.905,-1
-17,cv,new,Tỉ lệ,std(x)/(mean(x)+eps),Hệ số biến thiên tương đối (không phụ thuộc quy mô hộ),0.001103,1.522531,1.421952,6.658959,2.514131,skewness,0.8789,-1
-18,weekend_weekday_ratio,new,Tỉ lệ,"mean(T7,CN)/(mean(T2..T6)+eps)",Tỷ số tiêu thụ cuối tuần / ngày thường,0.000834,0.990556,1.00669,0.288253,0.023797,cv,0.316,-1
-19,max_zero_run,new,Tỉ lệ,max_run(x == 0),Chuỗi ngày liên tiếp tiêu thụ bằng 0 dài nhất,0.000811,314.913305,327.834486,113962.776349,91848.091093,zero_ratio,0.9091,-1
-20,zero_ratio,new,Tỉ lệ,mean(x == 0),Tỷ lệ ngày tiêu thụ bằng 0 (nghi ngờ ngắt/bypass công tơ),0.000337,0.382749,0.391227,0.121544,0.091834,max_zero_run,0.9091,-1
-21,min_val,base,Tỉ lệ,min(x),Sản lượng ngày thấp nhất (kWh),0.000259,0.042274,0.075127,0.221823,3.946064,q25,0.1269,7
-22,week_to_week_corr,new,Khoảng,"mean_k corr(w_k, w_{k+1})",Tương quan TB giữa các tuần đầy đủ (T2–CN) liên tiếp,2.5e-05,0.003488,0.002765,0.009968,0.011129,fft_weekly_energy,0.3278,-1
+1,acf_lag7,new,Khoảng,"corr(x_t, x_{t-7})",Hệ số tự tương quan trễ 7 ngày (đặc trưng chu kỳ tuần),0.092436,0.613274,0.721572,0.078408,0.048474,trend_slope,0.4697,-1
+2,trend_slope,new,Khoảng,"OLS_slope(x_norm, t in [0,1])",Xu hướng tăng/giảm tiêu thụ dài hạn theo thời gian,0.058624,0.238643,0.373144,0.158823,0.149759,half_ratio,0.7248,-1
+3,n_sudden_drops,new,Tỉ lệ,"mean(x_t < 0.3*MA7_{t-1}, MA7>1)",Tần suất ngày sụt giảm đột ngột so với 7 ngày trước,0.038099,0.020442,0.031136,0.000796,0.002206,max_zero_run,-0.3456,-1
+4,fft_weekly_energy,new,Tỉ lệ,E(f≈1/7)/E_total (rFFT),Tỷ trọng năng lượng phổ tại tần số chu kỳ tuần,0.033655,0.022881,0.017108,0.000616,0.000374,acf_lag7,-0.4295,-1
+5,half_ratio,new,Tỉ lệ,mean(x_half2)/(mean(x_half1)+eps),Tỷ số tiêu thụ nửa sau / nửa đầu (phát hiện sụt giảm kéo dài),0.023017,3.405077,4.243181,15.11314,15.404299,max_missing_run,0.7736,-1
+6,missing_ratio,new,Tỉ lệ,mean(isNaN(x_raw)),Tỷ lệ ngày thiếu dữ liệu trước khi nội suy,0.019476,0.252586,0.309823,0.083137,0.085068,max_missing_run,0.9886,-1
+7,max_missing_run,new,Tỉ lệ,max_run(isNaN(x_raw)),Chuỗi ngày thiếu dữ liệu liên tiếp dài nhất,0.019073,241.001548,299.234209,87858.675064,89935.338415,missing_ratio,0.9886,-1
+8,q75,base,Tỉ lệ,Q75(x),Phân vị 75% sản lượng ngày (kWh),0.013736,7.788801,25.323271,324.942913,22058.001047,mean,0.7188,1
+9,mean,base,Tỉ lệ,mean(x),Mức tiêu thụ điện trung bình ngày (kWh),0.012041,5.469279,17.477358,143.664798,11831.52171,std,0.9113,2
+10,kurtosis,new,Tỉ lệ,"kurtosis(x, fisher=False)",Độ nhọn phân bố (phát hiện các đỉnh đột biến),0.011537,18.793672,7.877477,9120.626732,1207.848124,skewness,0.9041,-1
+11,median,base,Tỉ lệ,median(x),"Trung vị sản lượng ngày (kWh), bền với ngoại lai",0.009519,4.311528,10.72367,121.684975,4197.590121,q25,0.7911,3
+12,load_factor,new,Tỉ lệ,mean(x)/(max(x)+eps),Hệ số phụ tải (mức độ dàn đều tiêu thụ),0.008279,0.303275,0.282757,0.033093,0.017756,zero_ratio,-0.864,-1
+13,std,base,Tỉ lệ,std(x),Độ biến động sản lượng ngày (kWh),0.007213,4.253039,18.691763,278.607726,28625.124656,mean,0.9113,4
+14,q25,base,Tỉ lệ,Q25(x),Phân vị 25% sản lượng ngày (kWh),0.006268,2.6129,4.677165,53.638867,626.195084,median,0.7911,5
+15,max_val,base,Tỉ lệ,max(x),Sản lượng ngày cao nhất sau cắt ngoại lai (kWh),0.003941,19.245189,78.5485,94816.476823,797474.431901,std,0.6379,6
+16,skewness,new,Khoảng,skew(x),Độ lệch phân bố tiêu thụ (phát hiện đuôi dài bất thường),0.002659,1.542839,1.326946,13.666612,3.8655,kurtosis,0.9041,-1
+17,weekend_weekday_ratio,new,Tỉ lệ,"mean(T7,CN)/(mean(T2..T6)+eps)",Tỷ số tiêu thụ cuối tuần / ngày thường,0.001591,0.987601,1.010977,0.280336,0.063092,cv,0.3162,-1
+18,cv,new,Tỉ lệ,std(x)/(mean(x)+eps),Hệ số biến thiên tương đối (không phụ thuộc quy mô hộ),0.001016,1.526735,1.430011,6.57637,2.633109,skewness,0.8811,-1
+19,week_to_week_corr,new,Khoảng,"mean_k corr(w_k, w_{k+1})",Tương quan TB giữa các tuần đầy đủ (T2–CN) liên tiếp,0.000623,0.003487,-7.3e-05,0.010125,0.010206,fft_weekly_energy,0.3101,-1
+20,max_zero_run,new,Tỉ lệ,max_run(x == 0),Chuỗi ngày liên tiếp tiêu thụ bằng 0 dài nhất,0.000495,320.778748,330.939604,115262.30475,93099.811474,zero_ratio,0.9081,-1
+21,min_val,base,Tỉ lệ,min(x),Sản lượng ngày thấp nhất (kWh),0.000157,0.047982,0.073541,0.434864,3.735489,q25,0.1534,7
+22,zero_ratio,new,Tỉ lệ,mean(x == 0),Tỷ lệ ngày tiêu thụ bằng 0 (nghi ngờ ngắt/bypass công tơ),0.000116,0.388655,0.393645,0.122426,0.092879,max_zero_run,0.9081,-1
