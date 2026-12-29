@@ -1,5 +1,5 @@
 {
-  "seed": 2027,
+  "seed": 2043,
   "feature_names": [
     "mean",
     "std",
@@ -30,6 +30,6 @@
     64,
     32
   ],
-  "threshold_5pct_val": 0.2902602823071382,
+  "threshold_5pct_val": 0.3311632813120135,
   "n_sample_customers": 100
 }

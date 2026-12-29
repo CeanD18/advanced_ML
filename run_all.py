@@ -1,8 +1,8 @@
 """Pipeline tổng chạy toàn bộ thực nghiệm Đề 4 – Phát hiện khách hàng trộm cắp điện (SGCC).
 
-Cách chạy duy nhất (tái lập 100% kết quả):
-    python3 run_all.py --seed 2027
-    (hoặc: python3 run_all.py --group 1)
+Cách chạy duy nhất (tái lập 100% kết quả – Nhóm 17, SEED = 2043):
+    python run_all.py --seed 2043
+    (hoặc: python run_all.py --group 17)
 """
 
 from __future__ import annotations
@@ -199,7 +199,7 @@ def verify_all_outputs(tables_dir: str, figures_dir: str) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Chạy toàn bộ pipeline Đề 4 (SGCC).")
-    parser.add_argument("--group", type=int, default=1, help="Mã nhóm G -> SEED = 2026 + G (mặc định G=1).")
+    parser.add_argument("--group", type=int, default=17, help="Mã nhóm G -> SEED = 2026 + G (mặc định G=17 -> SEED=2043).")
     parser.add_argument("--seed", type=int, default=None, help="Ghi đè trực tiếp SEED (mặc định 2026 + group).")
     parser.add_argument("--data-path", type=str, default=os.path.join("data", "data.csv"), help="Đường dẫn tệp SGCC data.csv.")
     parser.add_argument("--no-download", action="store_true", help="Không tự tải dữ liệu nếu thiếu.")

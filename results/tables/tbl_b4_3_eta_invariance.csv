@@ -1,9 +1,9 @@
 ﻿Thuat_toan,Eta,Quỹ_đạo_lỗi_trùng_khớp,Dự_đoán_Val_trùng_khớp,Rel_diff_w_div_eta,Train_mistakes_ep10
-PLA,0.01,Có,Có,9.73e-15,4059
-Pocket,0.01,Có,Có,1.92e-15,2180
-PLA,0.1,Có,Có,7.91e-15,4059
-Pocket,0.1,Có,Có,3.57e-15,2180
-PLA,1.0,Có,Có,0.00e+00,4059
-Pocket,1.0,Có,Có,0.00e+00,2180
-PLA,10.0,Có,Có,1.19e-14,4059
-Pocket,10.0,Có,Có,1.68e-15,2180
+PLA,0.01,Có,Có,5.14e-14,2459
+Pocket,0.01,Có,Có,1.82e-14,2144
+PLA,0.1,Có,Có,9.98e-14,2459
+Pocket,0.1,Có,Có,3.43e-14,2144
+PLA,1.0,Có,Có,0.00e+00,2459
+Pocket,1.0,Có,Có,0.00e+00,2144
+PLA,10.0,Có,Có,6.55e-14,2459
+Pocket,10.0,Có,Có,2.29e-14,2144

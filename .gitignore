@@ -13,7 +13,10 @@ __pycache__/
 venv/
 env/
 
-# File tạm IDE / OS
+# File tạm IDE / OS / Word
 .vscode/
 .DS_Store
 Thumbs.db
+~$*.docx
+BCCD_HMNC_004295_DeBai_5De.pdf
+CHECKLIST_DE4_N17.txt

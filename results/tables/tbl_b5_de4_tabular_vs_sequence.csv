@@ -1,4 +1,4 @@
 ﻿Dau_vao_MLP,Cau_hinh,Epochs_Run,Best_Epoch,So_tham_so,Val_ROC_AUC,Val_MAP@100,Val_MAP@200,Thoi_gian_giay
-Đặc trưng tổng hợp (22d),"(64, 32) No reg / No ES",45,45,3585,0.7787,0.7719,0.7043,-
-Chuỗi TB theo tuần (146d),"(64, 32) L2=1e-3 + Drop=0.2 + ES",30,29,11521,0.7489,0.6751,0.6046,3.83
-Chuỗi ngày chuẩn hóa (1034d),"(64, 32) L2=5e-3 + Drop=0.25 + ES",25,24,68353,0.7693,0.6928,0.6409,8.67
+Đặc trưng tổng hợp (22d),"(64, 32) L2=1e-4",45,32,3585,0.7768,0.6611,0.6163,-
+Chuỗi TB theo tuần (146d),"(64, 32) L2=1e-3 + Drop=0.2 + ES",30,28,11521,0.7526,0.7356,0.6693,13.21
+Chuỗi ngày chuẩn hóa (1034d),"(64, 32) L2=5e-3 + Drop=0.25 + ES",25,23,68353,0.755,0.749,0.6788,31.48

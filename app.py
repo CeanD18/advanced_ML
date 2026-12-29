@@ -89,7 +89,7 @@ def main() -> None:
     st.caption("Demo xếp hạng nghi vấn theo ngân sách kiểm tra & giám sát trôi dữ liệu PSI (Bonus 6.5)")
 
     if not os.path.exists(os.path.join(ARTIFACT_DIR, "demo_bundle.npz")):
-        st.error("Chưa có gói artifact. Vui lòng chạy `python3 run_all.py --seed 2027` trước.")
+        st.error("Chưa có gói artifact. Vui lòng chạy `python run_all.py --seed 2043` trước.")
         return
 
     bundle, meta = load_bundle(ARTIFACT_DIR)
