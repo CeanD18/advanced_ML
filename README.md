@@ -8,15 +8,8 @@ Các thuật toán cốt lõi (GD, SGD, Mini-batch, Momentum, Nesterov, Adam, h�
 
 ## 1. Môi trường & Thư viện
 
-- **Python**: `3.13.2`
-- **Thư viện**:
-  - `numpy` `2.6.0`
-  - `pandas` `3.1.2`
-  - `scipy` `1.18.1`
-  - `scikit-learn` `1.10.0`
-  - `matplotlib` `3.11.2`
-  - `seaborn` `0.13.2`
-  - `streamlit` `1.69.0`
+- **Yêu cầu:** Python `>= 3.10` (các phiên bản tối thiểu ghi trong `requirements.txt`).
+- **Môi trường chạy xuất kết quả (`results/`):** Python `3.13.2`, `numpy 2.6.0`, `pandas 3.1.2`, `scipy 1.18.1`, `scikit-learn 1.10.0`, `matplotlib 3.11.2`, `seaborn 0.13.2`, `streamlit 1.69.0`.
 
 Cài đặt:
 
