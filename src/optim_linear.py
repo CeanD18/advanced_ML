@@ -77,7 +77,7 @@ class LogisticRegressionNumPy:
         beta1: float = 0.9,
         beta2: float = 0.999,
         eps: float = 1e-8,
-        seed: int = 2027,
+        seed: int = 2043,
         max_updates: int | None = None,
         record_every_updates: int = 1,
     ) -> None:
@@ -222,7 +222,7 @@ def check_logistic_gradient(
     y_sub: np.ndarray,
     l2: float = 1e-2,
     eps: float = 1e-6,
-    seed: int = 2027,
+    seed: int = 2043,
 ) -> dict[str, Any]:
     """Kiểm tra gradient Hồi quy Logistic L2 bằng sai phân hữu hạn trung tâm (B3.4a)."""
     X64 = np.asarray(X_sub, dtype=np.float64)

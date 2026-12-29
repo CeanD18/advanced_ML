@@ -58,7 +58,7 @@ def pla_train(
     y_pm: np.ndarray,
     epochs: int = 40,
     lr: float = 1.0,
-    seed: int = 2027,
+    seed: int = 2043,
     shuffle: bool = True,
     return_step_trace: bool = False,
 ) -> tuple[np.ndarray, dict[str, Any]]:
@@ -124,7 +124,7 @@ def pocket_train(
     epochs: int = 40,
     lr: float = 1.0,
     eval_every: int = 1000,
-    seed: int = 2027,
+    seed: int = 2043,
     shuffle: bool = True,
 ) -> tuple[np.ndarray, dict[str, Any]]:
     """Huấn luyện Pocket Algorithm lưu giữ w̃ cho số lỗi ít nhất trên tập huấn luyện."""

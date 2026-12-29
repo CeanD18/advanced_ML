@@ -86,7 +86,7 @@ def _fast_auc(y_true: np.ndarray, scores: np.ndarray) -> float:
 
 
 def bootstrap_ci_metrics(
-    y_true: np.ndarray, scores: np.ndarray, n_boot: int = 1000, seed: int = 2027
+    y_true: np.ndarray, scores: np.ndarray, n_boot: int = 1000, seed: int = 2043
 ) -> dict[str, tuple[float, float, float]]:
     """Ước lượng khoảng tin cậy 95% bằng bootstrap (n_boot >= 1000) cho MAP@100, MAP@200, ROC-AUC."""
     y_arr = np.asarray(y_true, dtype=np.int64)
@@ -131,7 +131,7 @@ def paired_bootstrap_test(
     scores_a: np.ndarray,
     scores_b: np.ndarray,
     n_boot: int = 1000,
-    seed: int = 2027,
+    seed: int = 2043,
 ) -> dict[str, Any]:
     """Kiểm định bootstrap ghép cặp giữa mô hình A và B."""
     y_arr = np.asarray(y_true, dtype=np.int64)

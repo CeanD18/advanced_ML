@@ -77,7 +77,7 @@ class CustomMLP:
         epochs: int = 35,
         early_stopping: bool = True,
         patience: int = 7,
-        seed: int = 2027,
+        seed: int = 2043,
     ) -> None:
         self.input_dim = input_dim
         self.hidden_sizes = tuple(hidden_sizes)
@@ -324,7 +324,7 @@ def _check_single_mlp_grad(
     activation: str,
     l2: float = 1e-2,
     eps: float = 1e-6,
-    seed: int = 2027,
+    seed: int = 2043,
 ) -> list[dict[str, Any]]:
     """Kiểm tra gradient sai phân hữu hạn trung tâm cho từng ma trận trọng số & bias."""
     X64 = np.asarray(X_sub, dtype=np.float64)
