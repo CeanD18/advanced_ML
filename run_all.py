@@ -1,8 +1,8 @@
-"""Pipeline tổng chạy toàn bộ thực nghiệm Đề 4 – Phát hiện khách hàng trộm cắp điện (SGCC).
+"""Pipeline chạy toàn bộ thực nghiệm Đề 4 - SGCC (Nhóm 17, SEED = 2043).
 
-Cách chạy duy nhất (tái lập 100% kết quả – Nhóm 17, SEED = 2043):
+Cách chạy:
     python run_all.py --seed 2043
-    (hoặc: python run_all.py --group 17)
+    hoặc: python run_all.py --group 17
 """
 
 from __future__ import annotations
@@ -132,9 +132,9 @@ def _save_demo_bundle(
     seed: int,
     threshold_5pct: float,
 ) -> None:
-    """Lưu gói artifact gọn nhẹ (<2 MB) phục vụ ứng dụng demo Streamlit + PSI (Bonus 6.5)."""
+    """Lưu dữ liệu mẫu và trọng số mô hình cho app.py."""
     os.makedirs(artifacts_dir, exist_ok=True)
-    # Lấy 100 mẫu Test đại diện (15 trộm điện + 85 bình thường) để demo mượt & nhẹ
+    # Lấy 100 mẫu Test (20 trộm điện + 80 bình thường) cho ứng dụng demo
     rng = np.random.default_rng(seed)
     y_te = y[idx_test]
     pos_loc = rng.choice(np.flatnonzero(y_te == 1), size=min(20, int((y_te == 1).sum())), replace=False)
@@ -466,8 +466,8 @@ def main() -> None:
         tables_dir,
     )
 
-    # Lưu gói artifact nhẹ cho Streamlit demo (Bonus 6.5)
-    print("\n[Bonus 6.5] Đang lưu gói demo Streamlit & PSI...")
+    # Lưu gói dữ liệu cho app Streamlit
+    print("\n[Demo] Đang lưu dữ liệu cho Streamlit & PSI...")
     _save_demo_bundle(
         artifacts_dir=artifacts_dir,
         lr_model=b3_res["best_lr_model"],

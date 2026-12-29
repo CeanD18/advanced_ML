@@ -1,8 +1,7 @@
-# HƯỚNG DẪN CHI TIẾT THAO TÁC MÁY TÍNH & LỜI THUYẾT TRÌNH BẢO VỆ
-## Đề 4: Phát hiện Khách hàng Trộm cắp Điện từ Dữ liệu Công tơ (SGCC) – Nhóm 17
+# HƯỚNG DẪN CHUẨN BỊ MÁY & KỊCH BẢN THUYẾT TRÌNH
+## Đề 4: Phát hiện Khách hàng Trộm cắp Điện từ Dữ liệu Công tơ (SGCC) - Nhóm 17
 
-> Tài liệu này đã được đồng bộ 100% theo bản mã nguồn và báo cáo mới nhất của **Nhóm 17 (`G = 17`, `SEED = 2043`)**, bộ dữ liệu SGCC gốc `henryRDlab/ElectricityTheftDetection` (`175.194.613 bytes`, SHA-256 `99f8fd31...9b7`), và giao diện `app.py` tiếng Việt.
-> Thời lượng bảo vệ chuẩn theo Mục 6.2 đề bài: **tối đa 12 phút trình bày (15 trang chiếu)** + **vấn đáp cá nhân**.
+Ghi chú chuẩn bị bảo vệ cho Nhóm 17 (`G = 17`, `SEED = 2043`), dữ liệu SGCC từ `henryRDlab/ElectricityTheftDetection`. Thời lượng trình bày: 12 phút (15 slide) + vấn đáp.
 
 ---
 
@@ -70,7 +69,7 @@ Trước khi bắt đầu bấm giờ 12 phút, hãy mở sẵn **đúng 3 cửa
 | **Cửa sổ 2** | **Trình duyệt – Tab Streamlit** đang chạy sẵn tại `http://localhost:8501` | `Ctrl + Tab` (nếu mở chung trình duyệt với Canva ở tab kế bên) |
 | **Cửa sổ 3** | **Terminal / VS Code** đang trỏ sẵn trong thư mục dự án (đã chạy `chcp 65001` trên Windows để hiển thị tiếng Việt không lỗi font) | `Alt + Tab` |
 
-> **Mẹo cực hay:** Mở Canva ở **Tab 1** và Streamlit (`http://localhost:8501`) ở **Tab 2** trên cùng một cửa sổ Chrome/Edge. Khi thuyết trình xong phần lý thuyết ở Slide 14, chỉ cần bấm `Ctrl + Tab` (hoặc thoát toàn màn hình `Esc` → bấm sang Tab 2) là hiện ngay Live Demo, không phải gõ lệnh giữa buổi!
+Mở Canva ở Tab 1 và Streamlit (`http://localhost:8501`) ở Tab 2 trên cùng cửa sổ trình duyệt để chuyển qua lại nhanh khi tới phần demo.
 
 ### Bước 1.5. Xử lý nhanh 5 sự cố hay gặp trên máy Windows
 1. **`'python3' is not recognized`**: Trên Windows hãy dùng `python` (hoặc `py -3`) thay cho `python3`.

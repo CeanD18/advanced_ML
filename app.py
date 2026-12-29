@@ -1,10 +1,10 @@
-"""Ứng dụng minh họa Streamlit (Bonus 6.5):
+"""Ứng dụng demo Streamlit:
 - Xếp hạng khách hàng nghi vấn trộm điện theo ngân sách kiểm tra N.
 - Xem chuỗi tiêu thụ điện và bản đồ nhiệt Tuần × Thứ của từng khách hàng.
-- Bảng điều khiển giám sát trôi dữ liệu bằng chỉ số PSI (Population Stability Index).
+- Theo dõi trôi dữ liệu bằng chỉ số PSI (Population Stability Index).
 
 Chạy ứng dụng:
-    streamlit run app.py
+    python -m streamlit run app.py
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ def load_bundle(artifact_dir: str = ARTIFACT_DIR) -> tuple[dict[str, np.ndarray]
 
 
 def score_batch(bundle: dict[str, np.ndarray], meta: dict[str, Any], X_feat_raw: np.ndarray) -> dict[str, np.ndarray]:
-    """Chấm điểm Logistic & CustomMLP thuần bằng NumPy (không phụ thuộc sklearn khi inference)."""
+    """Chấm điểm Logistic & CustomMLP bằng NumPy."""
     Z = (X_feat_raw - bundle["scaler_mean"]) / bundle["scaler_scale"]
     p_lr = sigmoid(Z @ bundle["lr_w"] + float(bundle["lr_b"][0]))
 
@@ -86,7 +86,7 @@ def main() -> None:
 
     st.set_page_config(page_title="Demo Phát hiện Trộm cắp Điện SGCC", layout="wide")
     st.title("Phát hiện Khách hàng Trộm cắp Điện (SGCC – Đề 4)")
-    st.caption("Demo xếp hạng nghi vấn theo ngân sách kiểm tra & giám sát trôi dữ liệu PSI (Bonus 6.5)")
+    st.caption("Xếp hạng nghi vấn theo ngân sách kiểm tra và theo dõi trôi dữ liệu PSI")
 
     if not os.path.exists(os.path.join(ARTIFACT_DIR, "demo_bundle.npz")):
         st.error("Chưa có gói artifact. Vui lòng chạy `python run_all.py --seed 2043` trước.")

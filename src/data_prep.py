@@ -81,7 +81,7 @@ def load_sgcc_data(
         df = df.drop_duplicates(subset=[id_col], keep="first").reset_index(drop=True)
     n_rows_after = len(df)
 
-    # Dùng float32 để tiết kiệm bộ nhớ (~175 MB cho 42.372 x 1.034 theo lưu ý đề bài)
+    # Dùng float32 để tiết kiệm bộ nhớ (~175 MB cho 42.372 x 1.034)
     X_raw_nan = df[sorted_date_cols].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=np.float32)
     y = pd.to_numeric(df[label_col], errors="raise").to_numpy(dtype=np.int64)
     ids = df[id_col].astype(str).to_numpy()

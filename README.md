@@ -1,26 +1,24 @@
-# Đề 4 – Phát hiện khách hàng trộm cắp điện từ dữ liệu công tơ (SGCC)
+# Đề 4 - Phát hiện khách hàng trộm cắp điện từ dữ liệu công tơ (SGCC)
 
-Mã nguồn hoàn thiện đầy đủ các yêu cầu lập trình cho **Đề 4 (SGCC)** theo đề bài môn Học máy nâng cao, bao gồm các khối bắt buộc (`B1`, `B3`, `B4`, `B5`, `B6`, `B7`, `B9`, `B10`), các yêu cầu riêng (`R1`–`R4`) và cả 4 mục **Bonus 6.5** (Adam & Nesterov NAG, kiểm định Bootstrap ghép cặp, tái lập biểu đồ ACF chu kỳ của Zheng et al. [9], và ứng dụng minh họa Streamlit kèm giám sát trôi dữ liệu PSI).
+Mã nguồn báo cáo chuyên đề môn Học máy nâng cao - Nhóm 17 (`G = 17`, `SEED = 2043`).
 
-Các thuật toán cốt lõi (Gradient Descent / SGD / Mini-batch / Momentum / Nesterov / Adam, Logistic Regression L2, Perceptron PLA / Pocket, MLP lan truyền ngược, PCA, LDA) đều được cài đặt **thuần bằng NumPy** (không dùng autograd hay mô hình thư viện cho lõi).
+Các thuật toán cốt lõi (GD, SGD, Mini-batch, Momentum, Nesterov, Adam, hồi quy logistic L2, PLA/Pocket, MLP lan truyền ngược, PCA, LDA) được cài đặt bằng NumPy.
 
 ---
 
-## 1. Môi trường & Phiên bản thư viện
+## 1. Môi trường & Thư viện
 
-Đã kiểm thử hoàn chỉnh trên:
-
-- **Python**: `3.12.16`
+- **Python**: `3.13.2`
 - **Thư viện**:
-  - `numpy` `2.5.5`
+  - `numpy` `2.6.0`
   - `pandas` `3.1.2`
   - `scipy` `1.18.1`
-  - `scikit-learn` `1.10.0` (chỉ dùng để đối chứng chuẩn, `StandardScaler` trên tập Train, `stratified split`, và `sklearn` benchmark)
+  - `scikit-learn` `1.10.0`
   - `matplotlib` `3.11.2`
   - `seaborn` `0.13.2`
   - `streamlit` `1.69.0`
 
-Cài đặt thư viện:
+Cài đặt:
 
 ```bash
 pip install -r requirements.txt
@@ -28,7 +26,7 @@ pip install -r requirements.txt
 
 ---
 
-## 2. Bộ dữ liệu SGCC (B1 / Phụ lục 2)
+## 2. Bộ dữ liệu SGCC
 
 | Thuộc tính | Giá trị |
 | --- | --- |
@@ -36,26 +34,24 @@ pip install -r requirements.txt
 | **Ngày tải (UTC)** | `2026-12-29` |
 | **Tệp dữ liệu** | `data/data.csv` |
 | **Kích thước tệp** | `175,194,613` bytes (`167.08 MB`) |
-| **Quy mô bảng** | `42,372` khách hàng × `1,034` ngày (`2014-01-01` → `2016-10-31`) |
+| **Quy mô bảng** | `42,372` khách hàng × `1,034` ngày (`2014-01-01` -> `2016-10-31`) |
 | **Phân bố nhãn** | Lớp `FLAG=1`: `3,615` (`8.53%`), `0` ID trùng lặp |
 | **SHA-256** | `99f8fd315626b1f729a9a03a97cb52ed097ab4d43e5771e21554c9e0c369b9b7` |
-| **Metadata tự động** | `results/tables/data_metadata.json` |
+| **Metadata** | `results/tables/data_metadata.json` |
 
-> **Lưu ý:** Do `data/data.csv` vượt giới hạn 100 MB của GitHub, các tệp dữ liệu lớn trong `data/*` được loại trừ qua `.gitignore` và chỉ theo dõi script `data/download_data.py`.
-
-Tải và giải nén dữ liệu thủ công (kiểm tra kích thước & CRC32 thuần Python, không cần công cụ `zip` ngoài):
+Tệp `data/data.csv` không kèm trong kho mã nguồn. Tải và giải nén dữ liệu bằng lệnh:
 
 ```bash
-python3 data/download_data.py
+python data/download_data.py
 ```
 
-Hoặc chạy thẳng `run_all.py` — script sẽ tự động tải dữ liệu nếu chưa có `data/data.csv`.
+Hoặc chạy thẳng `run_all.py`, chương trình sẽ tự tải nếu chưa có `data/data.csv`.
 
 ---
 
-## 3. Cách chạy tái lập toàn bộ kết quả
+## 3. Cách chạy tái lập kết quả
 
-### Chạy toàn bộ pipeline bằng 1 lệnh
+### Chạy toàn bộ pipeline
 
 Mặc định nhóm `G = 17` (`SEED = 2026 + G = 2043`):
 
@@ -63,53 +59,52 @@ Mặc định nhóm `G = 17` (`SEED = 2026 + G = 2043`):
 python run_all.py --seed 2043
 ```
 
-Hoặc truyền trực tiếp mã nhóm `G`:
+Hoặc truyền theo mã nhóm:
 
 ```bash
 python run_all.py --group 17
 ```
 
-Các tùy chọn khác của `run_all.py`: `--data-path <duong_dan>`, `--no-download`.
+Tùy chọn khác: `--data-path <duong_dan>`, `--no-download`.
 
-- **Thời gian chạy đo thực tế** (trên CPU Intel Core i5-4300M / Windows 11, bao gồm tiền xử lý, EDA, đặc trưng, PCA/LDA/FS, B3, B4, B5, B6.5, R1, R3, B7, R4, B9/R2 với 1.000 lần Bootstrap CI, và xuất demo artifact): **855.83 giây (~14.26 phút)** (đạt yêu cầu `< 60` phút).
-- **Chống rò rỉ dữ liệu**: Chia phân tầng 60/20/20 theo khách hàng (`0` chồng lấp ID); mọi `StandardScaler`, PCA, LDA, chọn đặc trưng, tinh chỉnh siêu tham số, early stopping và ngưỡng cảnh báo 5% chỉ được fit trên Train/Val. Tập Test chỉ được đánh giá **đúng 1 lần** ở bước cuối (`B9.1` & `R2`).
+- **Thời gian chạy ước tính** (Windows 11, CPU Intel Core i5-4300M): ~14,3 phút (`855.83` giây).
+- **Chia dữ liệu**: phân tầng 60/20/20 theo mã khách hàng (`0` ID trùng giữa các tập); chuẩn hóa, PCA, LDA, chọn đặc trưng và ngưỡng cảnh báo 5% chỉ khớp trên Train/Val, tập Test đánh giá 1 lần cuối.
 
-### Chạy ứng dụng demo Streamlit + PSI (Bonus 6.5)
+### Chạy ứng dụng demo Streamlit
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-Ứng dụng nạp gói nhẹ `results/artifacts/demo_bundle.npz` & `demo_meta.json` (`< 200 KB`), cho phép:
-- Xếp hạng khách hàng nghi vấn bằng mô hình **MLP (NumPy)** hoặc **Logistic Regression (NumPy)** theo ngân sách kiểm tra `N`.
-- Xem chuỗi tiêu thụ ngày và bản đồ nhiệt `Tuần × Thứ` của từng khách hàng.
-- Giám sát trôi dữ liệu (Data Drift) theo **PSI (Population Stability Index)** trên toàn bộ 22 đặc trưng.
+Ứng dụng đọc dữ liệu từ `results/artifacts/demo_bundle.npz` và `demo_meta.json`:
+- Xếp hạng khách hàng nghi vấn bằng MLP hoặc Logistic Regression theo ngân sách kiểm tra `N`.
+- Xem chuỗi tiêu thụ ngày và bản đồ nhiệt Tuần × Thứ của từng khách hàng.
+- Theo dõi chỉ số PSI trên 22 đặc trưng.
 
 ---
 
 ## 4. Cấu trúc thư mục
 
 ```text
-advanced_ML/
-├── run_all.py                 # Entrypoint chạy toàn bộ pipeline bằng 1 lệnh
-├── app.py                     # Ứng dụng minh họa Streamlit & PSI drift (Bonus 6.5)
-├── requirements.txt           # Danh sách thư viện Python
-├── .gitignore                 # Loại trừ data/*.csv, data/*.z*, cache
+HMNC_BCCD_N17_De4/
+├── run_all.py                 # Chạy toàn bộ pipeline
+├── app.py                     # Giao diện demo Streamlit & PSI
+├── requirements.txt           # Thư viện Python
+├── .gitignore
 ├── data/
-│   └── download_data.py       # Script tự động tải, ghép split-zip, kiểm tra CRC32 & SHA-256
+│   └── download_data.py       # Tải và giải nén SGCC, in size & SHA-256
 ├── src/
-│   ├── data_prep.py           # Đọc SGCC, tiền xử lý Zheng [9] & ZeroFill (R1), EDA, chia 60/20/20
-│   ├── features.py            # 7 đặc trưng gốc + 15 đặc trưng mới, chuỗi tuần, CustomPCA, CustomLDA, FS
-│   ├── optim_linear.py        # Logistic Regression L2 (Batch/SGD/Mini-batch/Momentum/Nesterov/Adam)
-│   ├── perceptron.py          # PLA & Pocket (±1, w̃⁽⁰⁾=0), kiểm tra khả tách LP (HiGHS), bất biến η
-│   ├── mlp.py                 # CustomMLP (BP1–BP4, ReLU/tanh/sigmoid, Dropout, Early Stopping, grad check)
-│   ├── hand_calc.py           # Tính tay B7 (6 mẫu × 2 đặc trưng: Logistic, PLA, MLP 2-2-1, PCA, LDA)
-│   └── evaluate.py            # B6.5, R1, R3 (ACF [9]), R4 (PCA T²/SPE & tấn công [10]), B9.1/R2, B9.2, PSI
-├── refs/                      # Tài liệu tham khảo gốc có sẵn trong repo (giữ nguyên)
+│   ├── data_prep.py           # Đọc SGCC, tiền xử lý, EDA, chia 60/20/20
+│   ├── features.py            # 22 đặc trưng, chuỗi tuần, PCA, LDA, chọn đặc trưng
+│   ├── optim_linear.py        # Logistic Regression L2 (GD/SGD/Mini-batch/Momentum/Nesterov/Adam)
+│   ├── perceptron.py          # PLA, Pocket, kiểm tra khả tách LP, bất biến eta
+│   ├── mlp.py                 # CustomMLP (BP1-BP4, Dropout, Early Stopping, grad check)
+│   ├── hand_calc.py           # Đối chiếu tính tay Phụ lục A
+│   └── evaluate.py            # B6.5, R1-R4, B9.1-B9.2, Bootstrap, PSI
 └── results/
-    ├── tables/                # 34 tệp CSV/JSON/TXT (bảng kết quả, kiểm định, phụ lục tính tay B7)
-    ├── figures/               # 25 hình ảnh PNG
-    └── artifacts/             # demo_bundle.npz & demo_meta.json cho app.py
+    ├── tables/                # 34 tệp CSV/JSON/TXT kết quả
+    ├── figures/               # 25 biểu đồ PNG
+    └── artifacts/             # Dữ liệu cho app.py
 ```
 
 ---
@@ -148,7 +143,7 @@ advanced_ML/
 | `sklearn MLPClassifier (22d)` | `0.6945` `[0.5634, 0.8011]` | `0.6344` `[0.5403, 0.7220]` | `0.7662` `[0.7481, 0.7850]` | `0.3026` | `0.57` | `6.68×` |
 | `Random baseline` | `0.0895` `[0.0367, 0.1904]` | `0.0846` `[0.0437, 0.1581]` | `0.4773` `[0.4544, 0.4985]` | `0.0806` | `0.08` | `0.94×` |
 
-**Kiểm định Bootstrap ghép cặp** (Bonus 6.5):
+**Kiểm định Bootstrap ghép cặp:**
 - `MLP Tabular 22d` vs `Logistic All 22d`: `ΔROC-AUC = +0.0373` (`p < 0.001`, có ý nghĩa), `ΔMAP@200 = +0.1200` (`p = 0.004`, có ý nghĩa), `ΔMAP@100 = +0.0996` (`p = 0.102`).
 - `MLP Daily Seq 1034d` vs `Logistic All 22d`: `ΔMAP@100 = +0.2320` (`p = 0.002`), `ΔMAP@200 = +0.2092` (`p = 0.002`), `ΔROC-AUC = +0.0337` (`p = 0.004`) — đều có ý nghĩa ở mức 5%.
 
@@ -170,7 +165,7 @@ advanced_ML/
 | Hình 3.4 | `fig_b6_4_lda_projection.png` | B6.4 (Phân bố phép chiếu Fisher LDA) | `src/features.py:run_lda_b6` |
 | Hình 3.5 | `fig_b6_5_feature_comparison_hughes.png` | B6.5 (So sánh bộ đặc trưng & đường cong học) | `src/evaluate.py:run_b6_5_feature_comparison` |
 | Hình 4.1 | `fig_b3_1_gd_variants.png` | B3.1 (Batch / SGD / Mini-batch) | `src/optim_linear.py:run_b3_experiments` |
-| Hình 4.2 | `fig_b3_2_momentum_vs_gd.png` | B3.2 & Bonus 6.5 (Momentum, Nesterov, Adam) | `src/optim_linear.py:run_b3_experiments` |
+| Hình 4.2 | `fig_b3_2_momentum_vs_gd.png` | B3.2 (Momentum, Nesterov, Adam) | `src/optim_linear.py:run_b3_experiments` |
 | Hình 4.3 | `fig_b3_3_lr_and_zscore.png` | B3.3 (Quét tốc độ học `η` & Z-score) | `src/optim_linear.py:run_b3_experiments` |
 | Hình 4.4 | `fig_b4_3_pla_pocket_mistakes.png` | B4.3 (Quỹ đạo lỗi PLA vs Pocket 5 seed) | `src/perceptron.py:run_b4_experiments` |
 | Hình 4.5 | `fig_b4_4_decision_boundaries.png` | B4.4 (Biên quyết định 2D: PLA/Pocket/LR/MLP) | `src/perceptron.py:plot_decision_boundaries_b4_4` |
@@ -182,7 +177,7 @@ advanced_ML/
 | Hình 6.3 | `fig_r1_preprocessing_compare.png` | R1 (Zheng [9] vs ZeroFill & ablation thiếu) | `src/evaluate.py:run_r1_preprocessing_comparison` |
 | Hình 6.4 | `fig_r2_precision_at_N.png` | R2 (Precision@N theo ngân sách kiểm tra) | `src/evaluate.py:run_final_test_evaluation_b9_r2` |
 | Hình 6.5 | `fig_r3_weekly_heatmaps.png` | R3 (Heatmap tiêu thụ Tuần × Thứ) | `src/evaluate.py:run_r3_periodicity_analysis` |
-| Hình 6.6 | `fig_r3_acf_periodicity_paper9.png` | R3 & Bonus 6.5 (Tái lập ACF Zheng et al. [9]) | `src/evaluate.py:run_r3_periodicity_analysis` |
+| Hình 6.6 | `fig_r3_acf_periodicity_paper9.png` | R3 (Tái lập ACF Zheng et al. [9]) | `src/evaluate.py:run_r3_periodicity_analysis` |
 | Hình 6.7 | `fig_b9_2_error_cases.png` | B9.2 (Phân tích ca lỗi FP & FN điển hình) | `src/evaluate.py:run_error_analysis_and_psi` |
 | Slide 11 / R4 | `fig_r4_attack_detection.png` | R4 (Tỷ lệ phát hiện 3 kiểu can thiệp [10]) | `src/evaluate.py:run_r4_unsupervised_and_attacks` |
 
@@ -201,7 +196,7 @@ advanced_ML/
 | Bảng 3.2 | `tbl_b6_4_feature_selection.csv` | B6.4 (Chọn đặc trưng Filter / Wrapper SFS / Embedded L1) | `src/features.py:run_feature_selection_b6` |
 | Bảng 3.3 | `tbl_b6_5_feature_sets_comparison.csv` | B6.5 (So sánh các bộ đặc trưng 5 seed trên Val) | `src/evaluate.py:run_b6_5_feature_comparison` |
 | Bảng 4.1 | `tbl_b3_1_gd_variants.csv` | B3.1 (So sánh Batch / SGD / Mini-batch) | `src/optim_linear.py:run_b3_experiments` |
-| Bảng 4.2 | `tbl_b3_2_momentum_comparison.csv` | B3.2 & Bonus 6.5 (Momentum, Nesterov, Adam) | `src/optim_linear.py:run_b3_experiments` |
+| Bảng 4.2 | `tbl_b3_2_momentum_comparison.csv` | B3.2 (Momentum, Nesterov, Adam) | `src/optim_linear.py:run_b3_experiments` |
 | Bảng 4.3 | `tbl_b3_3_lr_and_scaling.csv` | B3.3 (Quét `η`, Raw vs Z-score, số điều kiện `κ`) | `src/optim_linear.py:run_b3_experiments` |
 | Mục 4.4 | `tbl_b3_4_grad_and_ref_check.csv` | B3.4 (Finite-diff grad check & đối chứng `sklearn`) | `src/optim_linear.py:run_b3_experiments` |
 | Mục 4.5 | `tbl_b4_2_separability.csv` | B4.2 (Kiểm tra khả tách LP HiGHS & PLA 100 ep) | `src/perceptron.py:check_linear_separability` |
@@ -214,13 +209,13 @@ advanced_ML/
 | Bảng 5.4 | `tbl_b5_de4_tabular_vs_sequence.csv` | B5 Đề 4 (So sánh đặc trưng bảng vs tuần vs ngày) | `src/mlp.py:run_b5_experiments` |
 | Mục 5.5 | `tbl_b5_5_mlp_vs_sklearn.csv` | B5.5 (Đối chứng `CustomMLP` vs `MLPClassifier`) | `src/mlp.py:run_b5_experiments` |
 | Bảng 6.1 | `tbl_b9_1_final_test_summary.csv` | B9.1 (Tổng hợp kết quả Test cuối kèm 95% Bootstrap CI) | `src/evaluate.py:run_final_test_evaluation_b9_r2` |
-| Bảng 6.2 | `tbl_b9_1_paired_bootstrap.csv` | Bonus 6.5 (Kiểm định Bootstrap ghép cặp giữa các mô hình) | `src/evaluate.py:run_final_test_evaluation_b9_r2` |
+| Bảng 6.2 | `tbl_b9_1_paired_bootstrap.csv` | B9.1 (Kiểm định Bootstrap ghép cặp) | `src/evaluate.py:run_final_test_evaluation_b9_r2` |
 | Bảng 6.3 | `tbl_r1_preprocessing_compare.csv` | R1 (Zheng [9] vs ZeroFill & ablation thiếu trên Val) | `src/evaluate.py:run_r1_preprocessing_comparison` |
 | Bảng 6.4 | `tbl_r2_inspection_budget.csv` | R2 (TP/P/R/Lift@N với `N = 100, 200, 500, 1000`) | `src/evaluate.py:run_final_test_evaluation_b9_r2` |
 | Bảng 6.5 | `tbl_r3_periodicity_stats.csv` | R3 (Kiểm định chu kỳ tuần: Fisher & Mann–Whitney U) | `src/evaluate.py:run_r3_periodicity_analysis` |
 | Mục 6.5 | `tbl_r4_a_pca_unsupervised.csv` | R4a (PCA không giám sát `T²`, `SPE` vs có giám sát) | `src/evaluate.py:run_r4_unsupervised_and_attacks` |
 | Bảng 6.6 | `tbl_r4_b_attack_detection.csv` | R4b (Phát hiện 3 kiểu can thiệp [10] tại ngưỡng 5% Val) | `src/evaluate.py:run_r4_unsupervised_and_attacks` |
 | Bảng 6.7 | `tbl_b9_2_error_analysis.csv` | B9.2 (Phân tích 20 ca lỗi: 10 FP + 10 FN) | `src/evaluate.py:run_error_analysis_and_psi` |
-| Mục 6.7 | `tbl_bonus_psi_drift.csv` | Bonus 6.5 (Chỉ số ổn định dân số PSI – giám sát trôi dữ liệu) | `src/evaluate.py:run_error_analysis_and_psi` |
+| Mục 6.7 | `tbl_bonus_psi_drift.csv` | PSI (Giám sát trôi dữ liệu) | `src/evaluate.py:run_error_analysis_and_psi` |
 | Phụ lục A | `tbl_b7_hand_calc.json` | B7 (Số liệu đối chiếu chi tiết các bước tính tay) | `src/hand_calc.py:run_hand_calc_b7` |
 | Phụ lục A | `hand_calc_appendix_A.txt` | B7 (Phụ lục A trình bày từng bước tính tay) | `src/hand_calc.py:run_hand_calc_b7` |

@@ -49,11 +49,7 @@ def _download_file(url: str, dest: Path) -> None:
 
 
 def _extract_split_zip(data_dir: Path) -> Path:
-    """Giải nén trực tiếp split-zip (data.z01, data.z02, data.zip) bằng Python thuần (zlib).
-
-    Không phụ thuộc công cụ ngoài (`zip`/`unzip`/`7z`), tương thích Linux/Windows/macOS/Colab,
-    đồng thời kiểm chứng kích thước giải nén và mã CRC32.
-    """
+    """Giải nén split-zip (data.z01, data.z02, data.zip) bằng zlib và kiểm tra CRC32."""
     volumes = [data_dir / p for p in PARTS]
     for vol in volumes:
         if not vol.exists() or vol.stat().st_size == 0:

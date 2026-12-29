@@ -1,5 +1,5 @@
-"""Module đánh giá tổng hợp: chỉ số MAP@N/P@N/R@N, Bootstrap CI & Paired Bootstrap (Bonus 6.5),
-PSI drift (Bonus 6.5), B6.5 (Hughes & learning curve), R1, R2, R3 (+ tái lập [9]), R4 [10], B9.1–B9.2.
+"""Module đánh giá tổng hợp: chỉ số MAP@N/P@N/R@N, Bootstrap CI, kiểm định bootstrap ghép cặp,
+PSI drift, B6.5 (Hughes & learning curve), R1, R2, R3 (ACF [9]), R4 [10], B9.1-B9.2.
 """
 
 from __future__ import annotations
@@ -133,7 +133,7 @@ def paired_bootstrap_test(
     n_boot: int = 1000,
     seed: int = 2027,
 ) -> dict[str, Any]:
-    """Kiểm định bootstrap ghép cặp (Bonus 6.5 & B9.1) giữa mô hình A và B."""
+    """Kiểm định bootstrap ghép cặp giữa mô hình A và B."""
     y_arr = np.asarray(y_true, dtype=np.int64)
     sa = np.asarray(scores_a, dtype=np.float64)
     sb = np.asarray(scores_b, dtype=np.float64)
@@ -170,7 +170,7 @@ def paired_bootstrap_test(
 
 
 def compute_psi(expected: np.ndarray, actual: np.ndarray, bins: int = 10) -> float:
-    """Chỉ số ổn định quần thể Population Stability Index (PSI) để giám sát trôi dữ liệu (Bonus 6.5)."""
+    """Chỉ số ổn định dân số PSI (Population Stability Index)."""
     exp = np.asarray(expected, dtype=np.float64)
     act = np.asarray(actual, dtype=np.float64)
     exp = exp[np.isfinite(exp)]
@@ -436,7 +436,7 @@ def run_r3_periodicity_analysis(
     tables_dir: str,
     seed: int,
 ) -> pd.DataFrame:
-    """Phân tích tính chu kỳ tuần (R3) và tái lập hình ACF chu kỳ theo Zheng et al. [9] (Bonus 6.5)."""
+    """Phân tích tính chu kỳ tuần (R3) và vẽ đường cong ACF theo Zheng et al. [9]."""
     os.makedirs(figures_dir, exist_ok=True)
     os.makedirs(tables_dir, exist_ok=True)
     configure_plot_style()
@@ -497,7 +497,7 @@ def run_r3_periodicity_analysis(
     fig.savefig(os.path.join(figures_dir, "fig_r3_weekly_heatmaps.png"), bbox_inches="tight")
     plt.close(fig)
 
-    # 2. Tái lập hình ACF lag 1..28 so sánh khách hàng bình thường vs trộm điện (Zheng [9] Fig. 4 - Bonus 6.5)
+    # 2. Vẽ đường cong ACF lag 1..28 so sánh nhóm bình thường vs trộm điện (Zheng [9] Fig. 4)
     rng = np.random.default_rng(seed)
     idx0_sub = rng.choice(np.flatnonzero(y == 0), size=min(2500, int((y == 0).sum())), replace=False)
     idx1_sub = rng.choice(np.flatnonzero(y == 1), size=min(2500, int((y == 1).sum())), replace=False)
@@ -853,7 +853,7 @@ def run_final_test_evaluation_b9_r2(
     b9_df.to_csv(b9_path, index=False, encoding="utf-8-sig")
     r2_df.to_csv(r2_path, index=False, encoding="utf-8-sig")
 
-    # Kiểm định Bootstrap ghép cặp (Bonus 6.5 & B9.1)
+    # Kiểm định Bootstrap ghép cặp giữa các mô hình
     pairs = [
         (best_tab_model_name, "Logistic All 22d (NumPy)"),
         (best_tab_model_name, "MLP Weekly Seq (NumPy)"),
@@ -988,7 +988,7 @@ def run_error_analysis_and_psi(
     figures_dir: str,
     tables_dir: str,
 ) -> None:
-    """Phân tích 20 mẫu dự đoán sai (10 FP + 10 FN) và tính PSI phát hiện trôi dữ liệu (B9.2 + Bonus 6.5)."""
+    """Phân tích 20 mẫu dự đoán sai (10 FP + 10 FN) và tính chỉ số PSI."""
     os.makedirs(figures_dir, exist_ok=True)
     os.makedirs(tables_dir, exist_ok=True)
     configure_plot_style()

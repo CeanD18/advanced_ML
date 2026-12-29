@@ -292,7 +292,7 @@ def run_b3_experiments(
     seed: int,
     l2: float = 1e-3,
 ) -> dict[str, Any]:
-    """Chạy đầy đủ thí nghiệm Chương 1 (B3.1, B3.2, B3.3, B3.4) + Nesterov & Adam (Bonus 6.5)."""
+    """Chạy thí nghiệm Chương 1 (B3.1, B3.2, B3.3, B3.4) cùng Nesterov và Adam."""
     os.makedirs(figures_dir, exist_ok=True)
     os.makedirs(tables_dir, exist_ok=True)
     configure_plot_style()
@@ -359,7 +359,7 @@ def run_b3_experiments(
     fig.savefig(os.path.join(figures_dir, "fig_b3_1_gd_variants.png"), bbox_inches="tight")
     plt.close(fig)
 
-    # --- B3.2: Momentum, Nesterov (Bonus), Adam (Bonus) vs Batch GD ---
+    # --- B3.2: Momentum, Nesterov, Adam vs Batch GD ---
     # CÙNG điểm khởi tạo w=0, b=0 và CÙNG tốc độ học eta=0.1 theo số lần cập nhật
     eta_cmp = 0.1
     n_upd = 300
